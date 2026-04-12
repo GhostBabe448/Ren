@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Una sorpresa especial para Yessi, con cariño.">
+  <title>Para Yessi 💙</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <!-- Fondo de partículas global -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ============================================================
+       PANTALLA DE ESPERA (visible antes del 14 de abril)
+  ============================================================ -->
+  <div id="lock-screen" class="lock-screen">
+    <div class="lock-orb orb-1"></div>
+    <div class="lock-orb orb-2"></div>
+    <div class="lock-orb orb-3"></div>
+
+    <div class="lock-content">
+      <div class="lock-seal">
+        <div class="lock-seal-icon">✦</div>
+      </div>
+
+      <p class="lock-para">Para</p>
+      <h1 class="lock-name">Yessi</h1>
+      <p class="lock-tagline">Algo especial te está esperando...</p>
+
+      <div class="countdown-block">
+        <p class="countdown-intro">Tu sorpresa se revela en</p>
+        <div class="countdown-display">
+          <div class="cd-unit">
+            <span class="cd-value" id="cd-days">00</span>
+            <span class="cd-label">Días</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-value" id="cd-hours">00</span>
+            <span class="cd-label">Horas</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-value" id="cd-minutes">00</span>
+            <span class="cd-label">Minutos</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <span class="cd-value" id="cd-seconds">00</span>
+            <span class="cd-label">Segundos</span>
+          </div>
+        </div>
+        <p class="countdown-date-label">14 de abril · medianoche</p>
+      </div>
+
+      <p class="lock-hint">Vuelve cuando llegue el momento y encontrarás tu sorpresa completa.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CONTENIDO PRINCIPAL (visible desde el 14 de abril)
+  ============================================================ -->
+  <main id="main-content" class="main-content hidden">
+
+    <!-- Canvas para confeti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- NAVEGACIÓN -->
+    <nav id="main-nav" class="main-nav">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-brand">Yessi ✦</a>
+        <div class="nav-links">
+          <a href="#carta" class="nav-link">Carta</a>
+          <a href="#especial" class="nav-link">Especial</a>
+          <a href="#historia" class="nav-link">Historia</a>
+          <a href="#mensajes" class="nav-link">Mensajes</a>
+          <a href="#musica" class="nav-link">Música</a>
+        </div>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="nav-mobile" id="nav-mobile">
+        <a href="#carta" class="nav-mobile-link">Carta</a>
+        <a href="#especial" class="nav-mobile-link">Especial</a>
+        <a href="#historia" class="nav-mobile-link">Historia</a>
+        <a href="#mensajes" class="nav-mobile-link">Mensajes</a>
+        <a href="#musica" class="nav-mobile-link">Música</a>
+      </div>
+    </nav>
+
+    <!-- SECCIÓN 1 · HERO -->
+    <section id="hero" class="section hero-section">
+      <div class="hero-mesh"></div>
+      <div class="hero-sparkles" id="hero-sparkles"></div>
+
+      <div class="hero-content">
+        <p class="hero-pre reveal-item">Hoy es un día muy especial</p>
+        <h1 class="hero-title reveal-item">
+          Feliz<br>
+          <em>Cumpleaños</em>
+        </h1>
+        <h2 class="hero-name reveal-item">Yessi</h2>
+        <p class="hero-date reveal-item">14 de abril</p>
+
+        <a href="#carta" class="hero-cta reveal-item">
+          <span>Descubrir tu sorpresa</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="hero-scroll-indicator">
+        <div class="scroll-dot"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2 · CARTA -->
+    <section id="carta" class="section carta-section">
+      <div class="section-container">
+        <div class="section-label reveal-item">Para ti</div>
+        <h2 class="section-title reveal-item">Una carta especial</h2>
+
+        <div class="carta-wrapper reveal-item">
+          <div class="carta-ornaments">
+            <span>✦</span><span>✦</span><span>✦</span>
+          </div>
+          <div class="carta-body">
+            <p class="carta-saludo">Hola, Yessi.</p>
+            <p>No es un mensaje cualquiera. Es algo que lleva días tomando forma en mi mente, esperando el momento exacto para llegar a ti.</p>
+            <p>Desde aquel <strong class="fecha-especial">31 de marzo</strong>, algo cambió. Creo que los dos lo sabemos, aunque a veces no lo digamos en voz alta. Hay personas que entran en tu vida despacio, sin avisar, y de repente —sin darte cuenta— ya forman parte de tus días, de tus pensamientos, de esas pequeñas cosas que te sacan una sonrisa sin ningún motivo aparente.</p>
+            <p>Hoy es tu día. Y aunque no tengo manera de estar contigo en persona para cantarte el cumpleaños con la voz que mereces, quise encontrar una forma de hacerte sentir lo especial que eres. Esta página es esa forma.</p>
+            <p>Eres de esas personas que hacen que el tiempo pase demasiado rápido. Que hacen que quieras seguir hablando cuando ya es tarde. Que dejan una huella sin siquiera proponérselo.</p>
+            <p>Feliz cumpleaños, Yessi. Que este año te traiga todo lo que mereces —que es mucho. Que estés rodeada de luz, de cosas bonitas y de personas que te vean como yo te veo.</p>
+            <p class="carta-firma">Con cariño de verdad. 💙</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3 · POR QUÉ ERES ESPECIAL -->
+    <section id="especial" class="section especial-section">
+      <div class="section-container">
+        <div class="section-label reveal-item">Lo que veo en ti</div>
+        <h2 class="section-title reveal-item">Por qué eres especial</h2>
+        <p class="section-subtitle reveal-item">
+          Hay cosas en ti que me costó tiempo nombrar, pero que siento con mucha claridad.
+        </p>
+
+        <div class="cards-grid">
+          <div class="esp-card reveal-item" style="--card-delay: 0ms">
+            <div class="esp-card-glow"></div>
+            <div class="esp-card-icon">✨</div>
+            <h3>Tu energía</h3>
+            <p>Hay algo en ti que ilumina los espacios que ocupas. No lo puedes evitar, y eso lo hace aún más bonito.</p>
+          </div>
+          <div class="esp-card reveal-item" style="--card-delay: 80ms">
+            <div class="esp-card-glow"></div>
+            <div class="esp-card-icon">💬</div>
+            <h3>Tu honestidad</h3>
+            <p>Dices lo que piensas, sin rodeos innecesarios. En el mundo de hoy, eso es un regalo que no todo el mundo sabe dar.</p>
+          </div>
+          <div class="esp-card reveal-item" style="--card-delay: 160ms">
+            <div class="esp-card-glow"></div>
+            <div class="esp-card-icon">🌿</div>
+            <h3>Tu calidez</h3>
+            <p>Sabes cómo hacer sentir a las personas cómodas, bienvenidas, vistas. No todo el mundo tiene ese don natural.</p>
+          </div>
+          <div class="esp-card reveal-item" style="--card-delay: 240ms">
+            <div class="esp-card-glow"></div>
+            <div class="esp-card-icon">😄</div>
+            <h3>Tu humor</h3>
+            <p>Te ríes de las cosas con una naturalidad que contagia. Hay algo muy tuyo en esa risa que simplemente no tiene precio.</p>
+          </div>
+          <div class="esp-card reveal-item" style="--card-delay: 320ms">
+            <div class="esp-card-glow"></div>
+            <div class="esp-card-icon">🌊</div>
+            <h3>Tu presencia</h3>
+            <p>No es que estés, es cómo estás. Presente, atenta, real. Eso se nota, y se agradece más de lo que crees.</p>
+          </div>
+          <div class="esp-card reveal-item" style="--card-delay: 400ms">
+            <div class="esp-card-glow"></div>
+            <div class="esp-card-icon">💎</div>
+            <h3>Tu forma de ser</h3>
+            <p>No hay muchas personas como tú. Y precisamente por eso, haberte conocido vale mucho más de lo que parece.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4 · HISTORIA / LÍNEA DEL TIEMPO -->
+    <section id="historia" class="section historia-section">
+      <div class="section-container">
+        <div class="section-label reveal-item">Nuestra historia</div>
+        <h2 class="section-title reveal-item">Corta en tiempo,<br>intensa en todo lo demás</h2>
+
+        <div class="timeline">
+          <div class="timeline-line"></div>
+
+          <div class="tl-item tl-left reveal-item">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <span class="tl-fecha">31 de marzo, 2026</span>
+              <h3 class="tl-titulo">El día que apareció Yessi</h3>
+              <p class="tl-texto">Hay fechas que se graban sin intención. Sin saber lo que vendría después, empezó algo. A veces los comienzos más sencillos son los que más pesan.</p>
+            </div>
+          </div>
+
+          <div class="tl-item tl-right reveal-item">
+            <div class="tl-dot tl-dot-special"></div>
+            <div class="tl-card tl-card-special">
+              <span class="tl-fecha">14 de abril, 2026</span>
+              <h3 class="tl-titulo">🎂 Tu cumpleaños</h3>
+              <p class="tl-texto">Y hoy, solo dos semanas después de conocernos, ya tengo claro que este día merece celebrarse. Que <em>tú</em> mereces celebrarte, con todo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5 · MENSAJES SORPRESA -->
+    <section id="mensajes" class="section mensajes-section">
+      <div class="section-container">
+        <div class="section-label reveal-item">Sorpresas</div>
+        <h2 class="section-title reveal-item">Mensajes para ti</h2>
+        <p class="section-subtitle reveal-item">Toca cada sobre para leer lo que hay dentro.</p>
+
+        <div class="envelopes-grid">
+          <div class="env-card reveal-item" style="--env-delay: 0ms" data-open="false">
+            <div class="env-face env-front">
+              <div class="env-flap"></div>
+              <div class="env-body">
+                <div class="env-icon">💌</div>
+                <span class="env-tap">Tocar para abrir</span>
+              </div>
+            </div>
+            <div class="env-face env-back">
+              <p>"Si pudieras leer mis pensamientos hoy, encontrarías tu nombre más veces de las que imaginas."</p>
+              <span class="env-close">✕</span>
+            </div>
+          </div>
+
+          <div class="env-card reveal-item" style="--env-delay: 120ms" data-open="false">
+            <div class="env-face env-front">
+              <div class="env-flap"></div>
+              <div class="env-body">
+                <div class="env-icon">💙</div>
+                <span class="env-tap">Tocar para abrir</span>
+              </div>
+            </div>
+            <div class="env-face env-back">
+              <p>"Gracias por aparecer en el momento justo. Sin saber que lo necesitaba, llegaste."</p>
+              <span class="env-close">✕</span>
+            </div>
+          </div>
+
+          <div class="env-card reveal-item" style="--env-delay: 240ms" data-open="false">
+            <div class="env-face env-front">
+              <div class="env-flap"></div>
+              <div class="env-body">
+                <div class="env-icon">🌙</div>
+                <span class="env-tap">Tocar para abrir</span>
+              </div>
+            </div>
+            <div class="env-face env-back">
+              <p>"Que tengas el cumpleaños que mereces. Grande, bonito, y lleno de cosas que te hagan sonreír como solo tú sabes."</p>
+              <span class="env-close">✕</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6 · MÚSICA -->
+    <section id="musica" class="section musica-section">
+      <div class="section-container">
+        <div class="section-label reveal-item">Ambiente</div>
+        <h2 class="section-title reveal-item">Una canción para ti</h2>
+        <p class="section-subtitle reveal-item">
+          Si pudieras escuchar lo que suena en mi mente cuando pienso en ti...
+        </p>
+
+        <div class="music-player reveal-item">
+          <div class="vinyl-wrap" id="vinyl-wrap">
+            <div class="vinyl-record">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label">
+                <span class="vinyl-title">Para</span>
+                <span class="vinyl-artist">Yessi</span>
+              </div>
+            </div>
+            <div class="vinyl-needle" id="vinyl-needle"></div>
+          </div>
+
+          <div class="music-info">
+            <blockquote class="music-quote">
+              "...sonaría a algo lento y bonito. De esas canciones que dan ganas de no apagar. Algo de Prince Royce o Romeo Santos. Algo que tiene ritmo pero que también cala hondo."
+            </blockquote>
+
+            <div class="music-track">
+              <div class="music-track-info">
+                <span class="music-track-name">Tu canción especial</span>
+                <span class="music-track-artist">Para escuchar juntos</span>
+              </div>
+              <button class="music-play-btn" id="music-play-btn">
+                <span id="play-icon">▶</span>
+              </button>
+            </div>
+
+            <p class="music-hint">
+              Agrega tu canción favorita como <code>assets/cancion.mp3</code> y aparecerá aquí automáticamente.
+            </p>
+          </div>
+        </div>
+
+        <audio id="bg-audio" loop>
+          <source src="assets/cancion.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 7 · CIERRE -->
+    <section id="cierre" class="section cierre-section">
+      <div class="cierre-bg"></div>
+      <div class="section-container">
+        <div class="cierre-content">
+          <div class="cierre-stars reveal-item">
+            <span>✦</span><span>✦</span><span>✦</span>
+          </div>
+
+          <h2 class="cierre-heading reveal-item">
+            Feliz cumpleaños,<br>
+            <span class="cierre-name">Yessi</span>
+          </h2>
+
+          <div class="cierre-text reveal-item">
+            <p>Hoy termina esta pequeña experiencia que quise crear para ti. Espero que cada parte haya valido la pena.</p>
+            <p>No soy de hacer grandes discursos, pero sí soy de las personas que cuando sienten algo, lo dicen.</p>
+            <p>Y lo que siento es esto: <em>me alegra mucho que existas, Yessi</em>. Me alegra haberte conocido. Me alegra que este 14 de abril sea tuyo.</p>
+            <p class="cierre-final">Feliz cumpleaños. Con todo el cariño que cabe en esta pantalla.</p>
+          </div>
+
+          <div class="floating-hearts reveal-item">
+            <span class="fh" style="--d:0.0s;--x:-40px">💙</span>
+            <span class="fh" style="--d:0.4s;--x:10px">💚</span>
+            <span class="fh" style="--d:0.8s;--x:50px">💙</span>
+            <span class="fh" style="--d:1.2s;--x:-10px">💚</span>
+            <span class="fh" style="--d:1.6s;--x:35px">💙</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="scripts/countdown.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>
