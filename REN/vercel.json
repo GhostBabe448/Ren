@@ -1,0 +1,1 @@
+{ "version": 2, "name": "your-project-name", "build": { "env": { "NODE_ENV": "production" } }, "routes": [ { "src": "/(.*)", "dest": "your-path/$1" } ] }
